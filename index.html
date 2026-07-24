@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pandora Reward Program</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blush:       #FAF0F2;
+      --blush-mid:   #F2DDE1;
+      --rose:        #C4737E;
+      --rose-light:  #D9939C;
+      --rose-pale:   #EEC5CA;
+      --black:       #1A1A1A;
+      --card-bg:     #FFFFFF;
+      --border:      #EDD8DB;
+      --muted:       #A88A8E;
+      --text-body:   #3D2C2E;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--blush);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle petal texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 60% 40% at 10% 15%, rgba(220,160,168,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 90% 80%, rgba(220,160,168,0.10) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page { position: relative; z-index: 1; }
+
+    /* ── Banner ── */
+    .top-banner {
+      background: var(--rose);
+      text-align: center;
+      padding: 11px 16px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: #fff;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .top-banner .dot {
+      display: inline-block;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.6);
+      margin: 0 10px;
+      vertical-align: middle;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: 64px 20px 52px;
+    }
+
+    .crown-wrap {
+      margin: 0 auto 18px;
+      width: 52px;
+      height: 32px;
+    }
+
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 9vw, 58px);
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--black);
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 500;
+      margin-bottom: 44px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .divider .line {
+      height: 1px;
+      width: 56px;
+      background: var(--rose-pale);
+    }
+
+    .divider .gem {
+      width: 7px; height: 7px;
+      border: 1.5px solid var(--rose-light);
+      transform: rotate(45deg);
+      border-radius: 1px;
+    }
+
+    .hero-claim {
+      font-size: clamp(14px, 3.2vw, 17px);
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-claim strong {
+      color: var(--black);
+      font-weight: 500;
+    }
+
+    /* ── Steps ── */
+    .steps-section {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 0 20px 16px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(180,120,130,0.06);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      border-color: var(--rose-pale);
+      box-shadow: 0 4px 14px rgba(180,120,130,0.1);
+    }
+
+    .step-num {
+      width: 38px; height: 38px; min-width: 38px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-label {
+      font-size: 14.5px;
+      font-weight: 400;
+      color: var(--text-body);
+      letter-spacing: 0.01em;
+    }
+
+    /* ── CTA ── */
+    .cta-wrap {
+      max-width: 620px;
+      margin: 8px auto 0;
+      padding: 0 20px;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 18px;
+      border-radius: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #fff;
+      background: var(--black);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .cta-btn:hover { background: #333; }
+    .cta-btn:active { transform: scale(0.99); }
+
+    .cta-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 10px 20px 0;
+      max-width: 620px;
+      margin: 0 auto;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── FAQ ── */
+    .faq-section {
+      max-width: 620px;
+      margin: 48px auto 0;
+      padding: 0 20px 52px;
+    }
+
+    .faq-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-body);
+      cursor: pointer;
+      text-align: left;
+      gap: 14px;
+      transition: color 0.2s;
+    }
+
+    .faq-q:hover { color: var(--rose); }
+
+    .faq-q .arrow {
+      width: 17px; height: 17px; min-width: 17px;
+      color: var(--rose-light);
+      transition: transform 0.25s;
+    }
+
+    .faq-q[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-a-inner {
+      padding: 0 22px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* ── Rating ── */
+    .rating-bar {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rating-label { font-size: 12px; font-weight: 500; color: var(--black); letter-spacing: 0.06em; }
+
+    .stars { display: flex; gap: 3px; }
+
+    .star {
+      width: 22px; height: 22px;
+      background: #00B67A;
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .star svg { width: 13px; height: 13px; fill: #fff; }
+
+    .rating-score { font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 480px) {
+      .hero { padding: 48px 0 40px; }
+      .step-card { padding: 15px 16px; gap: 14px; }
+      .step-label { font-size: 13.5px; }
+      .cta-btn { font-size: 11px; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-banner">
+    <span class="dot"></span>
+    3,500+ People Already Claimed
+    <span class="dot"></span>
+  </div>
+
+  <div class="hero">
+
+    <!-- Pandora crown mark -->
+    <div class="crown-wrap">
+      <svg viewBox="0 0 52 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Left spike -->
+        <path d="M4 28 L8 8 L16 20" fill="none" stroke="#C4737E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Center spike (tallest) -->
+        <path d="M16 20 L26 2 L36 20" fill="none" stroke="#C4737E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Right spike -->
+        <path d="M36 20 L44 8 L48 28" fill="none" stroke="#C4737E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <!-- Base band -->
+        <path d="M4 28 Q26 22 48 28" fill="none" stroke="#C4737E" stroke-width="2" stroke-linecap="round"/>
+        <!-- Crown gems -->
+        <circle cx="26" cy="4"  r="2" fill="#C4737E"/>
+        <circle cx="8"  cy="9"  r="1.5" fill="#D9939C"/>
+        <circle cx="44" cy="9"  r="1.5" fill="#D9939C"/>
+      </svg>
+    </div>
+
+    <div class="logo-name">Pandora</div>
+    <div class="logo-sub">Reward Program</div>
+
+    <div class="divider">
+      <div class="line"></div>
+      <div class="gem"></div>
+      <div class="line"></div>
+    </div>
+
+    <p class="hero-claim">Claim your <strong>$500</strong> Pandora voucher</p>
+  </div>
+
+  <div class="steps-section">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-label">Click "Claim Now"</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-label">Enter your email and basic info</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-label">Complete 4–5 sponsored deals</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-label">Enjoy your $500 voucher!</div>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <a class="cta-btn" href="https://pandora.com" target="_blank" rel="noopener">Claim Now</a>
+  </div>
+  <p class="cta-note">Completion of sponsored deals is required to claim your voucher.</p>
+
+  <div class="faq-section">
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+        How long do the deals take?
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">Most deals can be completed in 5–15 minutes each. Some may require signing up for a free trial or completing a short survey.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+        What are deals?
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">Deals are offers from our sponsors — things like signing up for a newsletter, trying a free service, or filling out a survey. They're quick and easy to complete.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+        How many deals do I have to do?
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">You'll need to complete between 4 and 5 sponsored deals to qualify. The exact number will be shown after you register.</div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+        When will I receive my voucher?
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">Your $500 Pandora voucher will be delivered to your email within 7–10 business days after your deals are verified.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rating-bar">
+    <span class="rating-label">Excellent</span>
+    <div class="stars" aria-label="4.9 out of 5 stars">
+      <div class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+      <div class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+      <div class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+      <div class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+      <div class="star"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+    </div>
+    <span class="rating-score">4.9 / 5</span>
+  </div>
+
+</div>
+<script>
+  function toggleFaq(btn) {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.faq-q').forEach(b => {
+      b.setAttribute('aria-expanded', 'false');
+      b.nextElementSibling.style.maxHeight = '0';
+    });
+    if (!expanded) {
+      btn.setAttribute('aria-expanded', 'true');
+      const panel = btn.nextElementSibling;
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+  }
+</script>
+</body>
+</html>
